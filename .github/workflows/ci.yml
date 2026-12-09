@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-system-arm u-boot-tools mtools dosfstools fdisk \
+            bc bison flex libssl-dev libelf-dev libgnutls28-dev uuid-dev swig \
+            python3-dev python3-setuptools python3-pyelftools python3-pytest cpio file
+          qemu-system-aarch64 --version | head -1
+          aarch64-linux-gnu-gcc --version | head -1
+
+      - name: Classifier unit tests
+        run: python3 -m pytest -q tests
+
+      - name: Restore boot chain cache (U-Boot, kernel, BusyBox)
+        uses: actions/cache/restore@v4
+        with:
+          path: out
+          key: bootchain-${{ hashFiles('versions.env', 'build/build.sh', 'build/kernel.fragment') }}-${{ github.run_id }}
+          restore-keys: bootchain-${{ hashFiles('versions.env', 'build/build.sh', 'build/kernel.fragment') }}-
+
+      # build.sh skips parts that are already in out/, so a partial cache is fine
+      - name: Build U-Boot, Linux and BusyBox
+        run: ./build/build.sh
+
+      - name: Save boot chain cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: out
+          key: bootchain-${{ hashFiles('versions.env', 'build/build.sh', 'build/kernel.fragment') }}-${{ github.run_id }}
+
+      - name: Pack initramfs
+        run: ./build/mkinitramfs.sh
+
+      - name: Fault-injection suite (every scenario must be classified as expected)
+        run: python3 harness/run.py scenarios
+
+      - name: Classifier on the logs just captured
+        run: python3 -m pytest -q tests
+
+      - name: Boot-timing matrix (5 CPU models x 1/4 CPUs x 3 boots)
+        run: python3 harness/run.py matrix --reps 3
+
+      - name: Results
+        if: always()
+        run: cat results/scenarios.md results/boot_timing.md 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: |
+            results/
+            out/kernel.config

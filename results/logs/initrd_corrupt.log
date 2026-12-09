@@ -1,0 +1,73 @@
+
+
+U-Boot 2024.10 (Dec 09 2026 - 06:56:15 +0000)
+
+DRAM:  1 GiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   eth0: virtio-net#30
+[?25h
+starting USB...
+No USB controllers found
+Hit any key to stop autoboot:  2  1  0 
+Scanning for bootflows in all bootdevs
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Scanning global bootmeth 'efi_mgr':
+78No EFI system partition
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+Missing TPMv2 device for EFI_TCG_PROTOCOL
+Missing RNG device for EFI_RNG_PROTOCOL
+  0  efi_mgr      ready   (none)       0  <NULL>                    
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'virtio 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Scanning bootdev 'fw-cfg@9020000.bootdev':
+fatal: no kernel available
+No USB controllers found
+scanning bus for devices...
+Scanning bootdev 'virtio-blk#31.bootdev':
+  1  script       ready   virtio       1  virtio-blk#31.bootdev.par /boot.scr
+** Booting bootflow 'virtio-blk#31.bootdev.part_1' with script
+BRINGUP: u-boot script start dev=virtio 0:1
+41802240 bytes read in 16 ms (2.4 GiB/s)
+1187394 bytes read in 1 ms (1.1 GiB/s)
+## Loading init Ramdisk from Legacy Image at 48000000 ...
+   Image Name:   bringup-initramfs
+   Created:      2026-12-09   7:20:27 UTC
+   Image Type:   AArch64 Linux RAMDisk Image (uncompressed)
+   Data Size:    1187330 Bytes = 1.1 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... Bad Data CRC
+Ramdisk image is corrupt or invalid
+Boot failed (err=-14)
+BOOTP broadcast 1
+DHCP client bound to address 10.0.2.15 (1 ms)
+Scanning bootdev 'virtio-net#30.bootdev':
+BOOTP broadcast 1
+DHCP client bound to address 10.0.2.15 (0 ms)
+*** Warning: no boot file name; using '0A00020F.img'
+Using virtio-net#30 device
+TFTP from server 10.0.2.2; our IP address is 10.0.2.15
+Filename '0A00020F.img'.
+Load address: 0x40400000
+Loading: *
+TFTP error: 'Access violation' (2)
+Not retrying...
+No more bootdevs
+---  -----------  ------  --------  ----  ------------------------  ----------------
+(2 bootflows, 2 valid)
+=> 

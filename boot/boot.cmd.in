@@ -1,0 +1,7 @@
+# U-Boot boot script (compiled to boot.scr with mkimage). @VARS@ are filled
+# in per scenario by harness/scenarios.py.
+echo "BRINGUP: u-boot script start dev=${devtype} ${devnum}:${distro_bootpart}"
+setenv bootargs "@BOOTARGS@"
+load ${devtype} ${devnum}:${distro_bootpart} ${kernel_addr_r} Image || echo "BRINGUP: ERROR failed to load kernel Image"
+load ${devtype} ${devnum}:${distro_bootpart} 0x48000000 uInitrd || echo "BRINGUP: ERROR failed to load uInitrd"
+booti ${kernel_addr_r} 0x48000000 @FDT@
