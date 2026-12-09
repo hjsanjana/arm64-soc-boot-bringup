@@ -10,7 +10,7 @@ import selectors
 import subprocess
 import time
 
-from classify import STAGES, STAGE_INDEX, UBOOT_PROMPT, classify, first_fault, stage_of
+from classify import UBOOT_PROMPT, classify, first_fault, stage_of
 
 
 def qemu_cmd(art, disk, cpu="cortex-a57", smp=2, mem=1024, net=True, blk=True,

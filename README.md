@@ -163,6 +163,13 @@ logs just captured → timing matrix → upload `results/` and the kernel config
 - **Log-only detection.** Classes come from message text. A kernel or U-Boot
   update that rewords a message needs the signatures updated, which is what the
   signature tests are for.
+- **First failing check only.** When several checks fail, the verdict names the
+  first one; the `BRINGUP: RESULT` line still carries the full failed count and
+  the complete list is in the log.
+- **U-Boot source hash.** The U-Boot tarball is GitHub's generated archive of tag
+  `v2024.10`. GitHub does not promise those archives stay byte-identical forever,
+  so a failing hash check there means "re-pin", not "tampered". The kernel hash is
+  from kernel.org's `sha256sums.asc` and the BusyBox hash from busybox.net.
 - **Timings vary.** Scenario verdicts are deterministic; timings are medians of
   3 boots on a shared runner and are not compared between runs.
 - **Kernel config.** The full resolved config from the CI build is in
